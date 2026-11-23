@@ -72,7 +72,7 @@ func (store *Store[K, V]) Update(key K, modif func(V) V) (V, bool) {
 }
 
 // изменяет существующее значение с помощью переданной функции. ---Для IndexedStorage---
-func (indexStore *IndexedStorage[K, V]) Update(key K, tradeQuantity float64, modif func(V) V) (V, bool) {
+func (indexStore *IndexedStorage[K, V]) Update(key K, modif func(V) V) (V, bool) {
 	indexStore.mutex.Lock()
 	defer indexStore.mutex.Unlock()
 
@@ -84,13 +84,14 @@ func (indexStore *IndexedStorage[K, V]) Update(key K, tradeQuantity float64, mod
 
 	updatedValue := modif(value) // modif принимает старое значение и возвращает изменённое
 
+
 	indexStore.data[key] = updatedValue // Сохраняем изменение в map
 	return updatedValue, true
 }
 
 // хранилище с сохранением порядка элементов.
 type IndexedStorage[K comparable, V any] struct {
-	mutex sync.RWMutex
+	mutex sync.RWMutex //требует уточнения
 	order []K
 	byKey map[K]int // Позволяет за O(1) найти индекс ключа в order
 	data  map[K]V   // Значения элементов по ключу
