@@ -51,8 +51,10 @@ func main() {
 		UpdatedAt: time.Now().UTC(),
 	}
 
-	enum.LogOrderState(orderBuy, logger)
-	enum.LogOrderState(orderSell, logger)
+	logger.Info("Order buy: ", slog.Any("order", orderBuy))
+	logger.Info("Order sell: ", slog.Any("order", orderSell))
+	//enum.LogValue(orderBuy, logger)
+	//enum.LogValue(orderSell, logger)
 
 	orderBook.Put(uuidOrder1, orderBuy)
 	orderBook.Put(uuidOrder2, orderSell)
@@ -60,10 +62,12 @@ func main() {
 	orderBook.Update(uuidOrder1, modifiers.ModifierForOrder(orderSell.Quantity))
 
 	updatedOrder, ok := orderBook.Update(uuidOrder1, modifiers.ModifierForOrder(orderSell.Quantity))
-	if ok { enum.LogOrderState(updatedOrder, logger) }
+	//if ok { enum.LogValue(updatedOrder, logger) }
+	if ok { logger.Info("Order updated: ", slog.Any("order", updatedOrder)) }
 
 	updatedOrderSell, ok := orderBook.Update(uuidOrder2, modifiers.ModifierForOrder(orderBuy.Quantity))
-	if ok { enum.LogOrderState(updatedOrderSell, logger) }
+	//if ok { enum.LogOrderState(updatedOrderSell, logger) }
+	if ok { logger.Info("Order updated sell: ", slog.Any("order", updatedOrderSell)) }
 
 	fmt.Scanln()
 }

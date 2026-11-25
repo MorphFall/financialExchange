@@ -97,11 +97,12 @@ type IndexedStorage[K comparable, V any] struct {
 	data  map[K]V   // Значения элементов по ключу
 }
 
-func (indexStore *IndexedStorage[K, V]) GetOrder(key K) V {
-	indexStore.mutex.RLock()
-	defer indexStore.mutex.RUnlock()
+func (indexStore *IndexedStorage[K, V]) GetOrder(key K) (V, bool) {
+    indexStore.mutex.RLock()
+    defer indexStore.mutex.RUnlock()
 
-	return indexStore.data[key]
+    value, ok := indexStore.data[key]
+    return value, ok
 }
 
 func (indexStore *IndexedStorage[K, V]) Ordered() []V { //Возвращает тип данных V - генерик
